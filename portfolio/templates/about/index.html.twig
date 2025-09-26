@@ -1,0 +1,131 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}About - {{ name }}{% endblock %}
+
+{% block body %}
+<style>
+    .about-section {
+        padding: 4rem 0;
+        background: white;
+    }
+    
+    .about-hero {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+    
+    .about-hero h1 {
+        font-size: 3rem;
+        color: #343a40;
+        margin-bottom: 1rem;
+    }
+    
+    .about-hero h2 {
+        font-size: 1.5rem;
+        color: #667eea;
+        margin-bottom: 2rem;
+    }
+    
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: start;
+    }
+    
+    .about-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+    
+    .about-highlights {
+        background: #f8f9fa;
+        padding: 2rem;
+        border-radius: 10px;
+        border-left: 4px solid #667eea;
+    }
+    
+    .highlights-list {
+        list-style: none;
+    }
+    
+    .highlights-list li {
+        padding: 0.5rem 0;
+        position: relative;
+        padding-left: 2rem;
+    }
+    
+    .highlights-list li:before {
+        content: "⚡";
+        position: absolute;
+        left: 0;
+        color: #667eea;
+    }
+    
+    .contact-cta {
+        text-align: center;
+        margin-top: 3rem;
+        padding: 2rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 10px;
+    }
+    
+    .contact-cta a {
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 1.2rem;
+    }
+    
+    @media (max-width: 768px) {
+        .about-content {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .about-hero h1 {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<div class="about-section">
+    <div class="container">
+        <div class="about-hero">
+            <h1>{{ name }}</h1>
+            <h2>{{ title }}</h2>
+        </div>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <p>{{ summary }}</p>
+                
+                <p>With a strong foundation in both software development and hardware integration, I bring a unique perspective to solving complex technical challenges. My expertise spans from low-level embedded systems programming to full-stack web development, enabling me to design and implement comprehensive solutions that bridge the gap between hardware and software.</p>
+                
+                <p>I am passionate about creating efficient, scalable systems that not only meet technical requirements but also deliver exceptional user experiences. Whether it's optimizing network protocols, developing embedded applications, or architecting cloud-based solutions, I approach each project with attention to detail and a commitment to excellence.</p>
+            </div>
+            
+            <div class="about-highlights">
+                <h3>Core Expertise</h3>
+                <ul class="highlights-list">
+                    <li>Embedded Systems Development</li>
+                    <li>Network Security & Protocols</li>
+                    <li>Full-Stack Web Development</li>
+                    <li>System Architecture Design</li>
+                    <li>IoT Solutions & Integration</li>
+                    <li>Database Design & Optimization</li>
+                    <li>Cloud Infrastructure</li>
+                    <li>Performance Optimization</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="contact-cta">
+            <h3>Ready to collaborate?</h3>
+            <p>Let's discuss how I can contribute to your next project.</p>
+            <a href="{{ path('app_contact') }}">Get in Touch - {{ phone }}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

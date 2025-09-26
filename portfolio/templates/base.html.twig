@@ -1,9 +1,102 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}NHLANHLA SHAKUDYIWA - Computer Systems Engineer{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚡</text></svg>">
+        
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                line-height: 1.6;
+                color: #333;
+                background: #f8f9fa;
+            }
+            
+            .header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 1rem 0;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+            
+            .nav-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0 2rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+                font-weight: 700;
+                text-decoration: none;
+                color: white;
+            }
+            
+            .nav-menu {
+                display: flex;
+                list-style: none;
+                gap: 2rem;
+            }
+            
+            .nav-menu a {
+                color: white;
+                text-decoration: none;
+                font-weight: 500;
+                padding: 0.5rem 1rem;
+                border-radius: 5px;
+                transition: background 0.3s ease;
+            }
+            
+            .nav-menu a:hover {
+                background: rgba(255,255,255,0.2);
+            }
+            
+            .main-content {
+                min-height: calc(100vh - 140px);
+            }
+            
+            .footer {
+                background: #343a40;
+                color: white;
+                text-align: center;
+                padding: 2rem 0;
+                margin-top: 3rem;
+            }
+            
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 2rem;
+            }
+            
+            @media (max-width: 768px) {
+                .nav-container {
+                    flex-direction: column;
+                    gap: 1rem;
+                }
+                
+                .nav-menu {
+                    gap: 1rem;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                }
+            }
+        </style>
+        
         {% block stylesheets %}
         {% endblock %}
 
@@ -11,6 +104,32 @@
         {% endblock %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <header class="header">
+            <div class="nav-container">
+                <a href="{{ path('app_home') }}" class="logo">NHLANHLA SHAKUDYIWA</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="{{ path('app_home') }}">Home</a></li>
+                        <li><a href="{{ path('app_about') }}">About</a></li>
+                        <li><a href="{{ path('app_skills') }}">Skills</a></li>
+                        <li><a href="{{ path('app_projects') }}">Projects</a></li>
+                        <li><a href="{{ path('app_experience') }}">Experience</a></li>
+                        <li><a href="{{ path('app_education') }}">Education</a></li>
+                        <li><a href="{{ path('app_contact') }}">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            {% block body %}{% endblock %}
+        </main>
+        
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; {{ "now"|date("Y") }} NHLANHLA SHAKUDYIWA - Computer Systems Engineer</p>
+                <p>📞 0783662424</p>
+            </div>
+        </footer>
     </body>
 </html>

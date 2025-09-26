@@ -1,0 +1,230 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Experience - {{ name }}{% endblock %}
+
+{% block body %}
+<style>
+    .experience-section {
+        padding: 4rem 0;
+        background: white;
+    }
+    
+    .experience-hero {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+    
+    .experience-hero h1 {
+        font-size: 3rem;
+        color: #343a40;
+        margin-bottom: 1rem;
+    }
+    
+    .experience-hero p {
+        font-size: 1.2rem;
+        color: #6c757d;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .experience-timeline {
+        position: relative;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    
+    .experience-timeline::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(to bottom, #667eea, #764ba2);
+        transform: translateX(-50%);
+    }
+    
+    .experience-item {
+        position: relative;
+        margin-bottom: 3rem;
+        width: calc(50% - 2rem);
+    }
+    
+    .experience-item:nth-child(odd) {
+        left: 0;
+        padding-right: 2rem;
+    }
+    
+    .experience-item:nth-child(even) {
+        left: 50%;
+        padding-left: 2rem;
+    }
+    
+    .experience-card {
+        background: #f8f9fa;
+        padding: 2rem;
+        border-radius: 10px;
+        position: relative;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .experience-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .experience-card::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        background: #667eea;
+        border-radius: 50%;
+        transform: translateY(-50%);
+        border: 3px solid white;
+        box-shadow: 0 0 0 3px #667eea;
+    }
+    
+    .experience-item:nth-child(odd) .experience-card::before {
+        right: -2.5rem;
+    }
+    
+    .experience-item:nth-child(even) .experience-card::before {
+        left: -2.5rem;
+    }
+    
+    .job-title {
+        font-size: 1.4rem;
+        color: #343a40;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+    
+    .company {
+        font-size: 1.1rem;
+        color: #667eea;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+    
+    .job-meta {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+    
+    .job-dates {
+        font-weight: 500;
+    }
+    
+    .current-badge {
+        background: #28a745;
+        color: white;
+        padding: 0.2rem 0.5rem;
+        border-radius: 10px;
+        font-size: 0.8rem;
+    }
+    
+    .job-description {
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        color: #495057;
+    }
+    
+    .job-technologies {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .tech-tag {
+        background: #667eea;
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: #6c757d;
+        background: #f8f9fa;
+        border-radius: 10px;
+        margin: 2rem 0;
+    }
+    
+    @media (max-width: 768px) {
+        .experience-hero h1 {
+            font-size: 2rem;
+        }
+        
+        .experience-timeline::before {
+            left: 1.5rem;
+        }
+        
+        .experience-item {
+            width: 100%;
+            left: 0 !important;
+            padding-left: 4rem !important;
+            padding-right: 0 !important;
+        }
+        
+        .experience-card::before {
+            left: -2.5rem !important;
+        }
+    }
+</style>
+
+<div class="experience-section">
+    <div class="container">
+        <div class="experience-hero">
+            <h1>Professional Experience</h1>
+            <p>Career journey showcasing progressive expertise in computer systems engineering, software development, and technical leadership</p>
+        </div>
+        
+        {% if experiences %}
+            <div class="experience-timeline">
+                {% for experience in experiences %}
+                    <div class="experience-item">
+                        <div class="experience-card">
+                            <h3 class="job-title">{{ experience.title }}</h3>
+                            <div class="company">{{ experience.company }}</div>
+                            <div class="job-meta">
+                                <span class="job-dates">
+                                    {{ experience.startDate|date('M Y') }} - 
+                                    {% if experience.endDate %}
+                                        {{ experience.endDate|date('M Y') }}
+                                    {% else %}
+                                        <span class="current-badge">Current</span>
+                                    {% endif %}
+                                </span>
+                                {% if experience.location %}
+                                    <span>📍 {{ experience.location }}</span>
+                                {% endif %}
+                            </div>
+                            <p class="job-description">{{ experience.description }}</p>
+                            {% if experience.technologies %}
+                                <div class="job-technologies">
+                                    {% for tech in experience.technologies|split(',') %}
+                                        <span class="tech-tag">{{ tech|trim }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>💼 Experience Coming Soon</h3>
+                <p>Professional experience timeline is being updated with career achievements and technical contributions.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Technical Skills - {{ name }}{% endblock %}
+
+{% block body %}
+<style>
+    .skills-section {
+        padding: 4rem 0;
+        background: white;
+    }
+    
+    .skills-hero {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+    
+    .skills-hero h1 {
+        font-size: 3rem;
+        color: #343a40;
+        margin-bottom: 1rem;
+    }
+    
+    .skills-hero p {
+        font-size: 1.2rem;
+        color: #6c757d;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .skill-category {
+        background: #f8f9fa;
+        padding: 2rem;
+        border-radius: 10px;
+        border-top: 4px solid #667eea;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .skill-category:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .skill-category h3 {
+        color: #343a40;
+        margin-bottom: 1.5rem;
+        font-size: 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .skill-item {
+        background: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        border: 1px solid #e9ecef;
+        font-size: 0.9rem;
+        color: #495057;
+        transition: all 0.3s ease;
+    }
+    
+    .skill-item:hover {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+    }
+    
+    .skill-level {
+        font-size: 0.8rem;
+        opacity: 0.8;
+        margin-left: 0.5rem;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: #6c757d;
+        background: #f8f9fa;
+        border-radius: 10px;
+        margin: 2rem 0;
+    }
+    
+    .category-icons {
+        display: inline-block;
+        font-size: 1.2rem;
+    }
+    
+    @media (max-width: 768px) {
+        .skills-hero h1 {
+            font-size: 2rem;
+        }
+        
+        .skills-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="skills-section">
+    <div class="container">
+        <div class="skills-hero">
+            <h1>Technical Skills</h1>
+            <p>A comprehensive overview of my technical expertise across various domains of computer systems engineering</p>
+        </div>
+        
+        {% if skillsByCategory %}
+            <div class="skills-grid">
+                {% for category, skills in skillsByCategory %}
+                    <div class="skill-category">
+                        <h3>
+                            <span class="category-icons">
+                                {% if category == 'Languages' %}💻
+                                {% elseif category == 'Systems' %}⚙️
+                                {% elseif category == 'Tools' %}🔧
+                                {% elseif category == 'Databases' %}🗄️
+                                {% elseif category == 'Frameworks' %}🏗️
+                                {% else %}⚡
+                                {% endif %}
+                            </span>
+                            {{ category }}
+                        </h3>
+                        <div class="skill-list">
+                            {% for skill in skills %}
+                                <div class="skill-item">
+                                    {{ skill.name }}
+                                    <span class="skill-level">({{ skill.level }})</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>Skills Coming Soon</h3>
+                <p>Technical skills portfolio is being updated with the latest expertise and certifications.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

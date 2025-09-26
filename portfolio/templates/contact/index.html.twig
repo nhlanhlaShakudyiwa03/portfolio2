@@ -1,0 +1,270 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact - {{ name }}{% endblock %}
+
+{% block body %}
+<style>
+    .contact-section {
+        padding: 4rem 0;
+        background: white;
+    }
+    
+    .contact-hero {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+    
+    .contact-hero h1 {
+        font-size: 3rem;
+        color: #343a40;
+        margin-bottom: 1rem;
+    }
+    
+    .contact-hero p {
+        font-size: 1.2rem;
+        color: #6c757d;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+    }
+    
+    .contact-info {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 3rem;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+    }
+    
+    .contact-info h2 {
+        margin-bottom: 2rem;
+        font-size: 1.8rem;
+    }
+    
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        transition: background 0.3s ease;
+    }
+    
+    .contact-item:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .contact-icon {
+        font-size: 1.5rem;
+        min-width: 2rem;
+        text-align: center;
+    }
+    
+    .contact-details h4 {
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+    }
+    
+    .contact-details p {
+        opacity: 0.9;
+        margin: 0;
+    }
+    
+    .availability {
+        background: #f8f9fa;
+        padding: 2rem;
+        border-radius: 15px;
+        border-left: 4px solid #28a745;
+    }
+    
+    .availability h3 {
+        color: #343a40;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .status-indicator {
+        width: 12px;
+        height: 12px;
+        background: #28a745;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+    
+    .availability-list {
+        list-style: none;
+        margin: 1rem 0;
+    }
+    
+    .availability-list li {
+        padding: 0.5rem 0;
+        position: relative;
+        padding-left: 1.5rem;
+    }
+    
+    .availability-list li:before {
+        content: "✅";
+        position: absolute;
+        left: 0;
+    }
+    
+    .cta-section {
+        text-align: center;
+        margin-top: 3rem;
+        padding: 2rem;
+        background: #f8f9fa;
+        border-radius: 15px;
+    }
+    
+    .cta-section h3 {
+        color: #343a40;
+        margin-bottom: 1rem;
+    }
+    
+    .contact-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+    }
+    
+    .contact-btn {
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    
+    .btn-primary {
+        background: #667eea;
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        background: #5a6fd8;
+        transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+        background: white;
+        color: #667eea;
+        border: 2px solid #667eea;
+    }
+    
+    .btn-secondary:hover {
+        background: #667eea;
+        color: white;
+    }
+    
+    @media (max-width: 768px) {
+        .contact-hero h1 {
+            font-size: 2rem;
+        }
+        
+        .contact-content {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .contact-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
+
+<div class="contact-section">
+    <div class="container">
+        <div class="contact-hero">
+            <h1>Get In Touch</h1>
+            <p>Ready to collaborate on your next systems engineering project? Let's discuss how I can contribute to your team's success.</p>
+        </div>
+        
+        <div class="contact-content">
+            <div class="contact-info">
+                <h2>Contact Information</h2>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">👤</div>
+                    <div class="contact-details">
+                        <h4>{{ name }}</h4>
+                        <p>{{ title }}</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-details">
+                        <h4>Phone</h4>
+                        <p>{{ phone }}</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">🌍</div>
+                    <div class="contact-details">
+                        <h4>Based in</h4>
+                        <p>Available for remote and on-site projects</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">💼</div>
+                    <div class="contact-details">
+                        <h4>Specialization</h4>
+                        <p>Systems Engineering & Full-Stack Development</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="availability">
+                <h3>
+                    <span class="status-indicator"></span>
+                    Currently Available
+                </h3>
+                <p>Open to new opportunities and project collaborations</p>
+                
+                <ul class="availability-list">
+                    <li>Full-time positions</li>
+                    <li>Contract projects</li>
+                    <li>Consulting engagements</li>
+                    <li>Technical partnerships</li>
+                </ul>
+                
+                <h4>Response Time</h4>
+                <p>I typically respond to inquiries within 24 hours. For urgent matters, please call directly.</p>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <h3>Ready to Start a Conversation?</h3>
+            <p>Whether you're looking to discuss a specific project, explore collaboration opportunities, or simply want to connect, I'd love to hear from you.</p>
+            
+            <div class="contact-buttons">
+                <a href="tel:{{ phone }}" class="contact-btn btn-primary">Call {{ phone }}</a>
+                <a href="{{ path('app_about') }}" class="contact-btn btn-secondary">Learn More About Me</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
