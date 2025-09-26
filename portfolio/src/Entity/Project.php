@@ -38,6 +38,30 @@ class Project
     #[ORM\Column]
     private ?int $displayOrder = 0;
 
+    #[ORM\Column(length: 100, nullable: true)]
+    private ?string $status = null;
+
+    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    private ?\DateTimeInterface $startDate = null;
+
+    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    private ?\DateTimeInterface $completionDate = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $teamSize = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $role = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $results = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $lessonsLearned = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $demoLink = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -128,6 +152,94 @@ class Project
     public function setDisplayOrder(int $displayOrder): static
     {
         $this->displayOrder = $displayOrder;
+        return $this;
+    }
+
+    public function getStatus(): ?string
+    {
+        return $this->status;
+    }
+
+    public function setStatus(?string $status): static
+    {
+        $this->status = $status;
+        return $this;
+    }
+
+    public function getStartDate(): ?\DateTimeInterface
+    {
+        return $this->startDate;
+    }
+
+    public function setStartDate(?\DateTimeInterface $startDate): static
+    {
+        $this->startDate = $startDate;
+        return $this;
+    }
+
+    public function getCompletionDate(): ?\DateTimeInterface
+    {
+        return $this->completionDate;
+    }
+
+    public function setCompletionDate(?\DateTimeInterface $completionDate): static
+    {
+        $this->completionDate = $completionDate;
+        return $this;
+    }
+
+    public function getTeamSize(): ?int
+    {
+        return $this->teamSize;
+    }
+
+    public function setTeamSize(?int $teamSize): static
+    {
+        $this->teamSize = $teamSize;
+        return $this;
+    }
+
+    public function getRole(): ?string
+    {
+        return $this->role;
+    }
+
+    public function setRole(?string $role): static
+    {
+        $this->role = $role;
+        return $this;
+    }
+
+    public function getResults(): ?string
+    {
+        return $this->results;
+    }
+
+    public function setResults(?string $results): static
+    {
+        $this->results = $results;
+        return $this;
+    }
+
+    public function getLessonsLearned(): ?string
+    {
+        return $this->lessonsLearned;
+    }
+
+    public function setLessonsLearned(?string $lessonsLearned): static
+    {
+        $this->lessonsLearned = $lessonsLearned;
+        return $this;
+    }
+
+    public function getDemoLink(): ?string
+    {
+        return $this->demoLink;
+    }
+
+    public function setDemoLink(?string $demoLink): static
+    {
+        $this->demoLink = $demoLink;
         return $this;
     }
 }

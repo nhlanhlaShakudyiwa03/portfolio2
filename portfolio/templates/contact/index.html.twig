@@ -176,6 +176,131 @@
         color: white;
     }
     
+    .contact-form-section {
+        background: white;
+        padding: 3rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        margin-bottom: 3rem;
+    }
+    
+    .contact-form-section h3 {
+        color: #343a40;
+        margin-bottom: 1rem;
+        font-size: 1.8rem;
+    }
+    
+    .contact-form {
+        margin-top: 2rem;
+    }
+    
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .form-group-full {
+        grid-column: 1 / -1;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #343a40;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .form-control:invalid {
+        border-color: #dc3545;
+    }
+    
+    .form-submit {
+        text-align: center;
+    }
+    
+    .btn {
+        padding: 1rem 3rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+    
+    .alert {
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+    }
+    
+    .alert-success {
+        background: #d1edff;
+        color: #0066cc;
+        border: 1px solid #b3d9ff;
+    }
+    
+    .alert-error {
+        background: #ffe6e6;
+        color: #cc0000;
+        border: 1px solid #ffb3b3;
+    }
+    
+    .success-message {
+        text-align: center;
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        padding: 3rem;
+        border-radius: 15px;
+        margin-bottom: 3rem;
+    }
+    
+    .success-message h3 {
+        margin-bottom: 1rem;
+        font-size: 1.8rem;
+    }
+    
+    ul.errorlist {
+        color: #dc3545;
+        list-style: none;
+        margin: 0.5rem 0 0 0;
+        padding: 0;
+        font-size: 0.9rem;
+    }
+    
+    ul.errorlist li {
+        margin-bottom: 0.25rem;
+    }
+    
     @media (max-width: 768px) {
         .contact-hero h1 {
             font-size: 2rem;
@@ -189,6 +314,15 @@
         .contact-buttons {
             flex-direction: column;
             align-items: center;
+        }
+        
+        .form-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .contact-form-section {
+            padding: 2rem;
         }
     }
 </style>
@@ -256,9 +390,63 @@
             </div>
         </div>
         
+        {% if contactSent %}
+            <div class="success-message">
+                <h3>✅ Message Sent Successfully!</h3>
+                <p>Thank you for reaching out! I will respond to your inquiry within 24 hours.</p>
+            </div>
+        {% else %}
+            <div class="contact-form-section">
+                <h3>Send Me a Message</h3>
+                <p>Fill out the form below and I'll get back to you as soon as possible.</p>
+                
+                {% for flash_message in app.flashes('success') %}
+                    <div class="alert alert-success">{{ flash_message }}</div>
+                {% endfor %}
+                
+                {% if errorMessage %}
+                    <div class="alert alert-error">{{ errorMessage }}</div>
+                {% endif %}
+                
+                {{ form_start(contactForm, {'attr': {'class': 'contact-form', 'novalidate': 'novalidate'}}) }}
+                    <div class="form-grid">
+                        <div class="form-group">
+                            {{ form_label(contactForm.name) }}
+                            {{ form_widget(contactForm.name) }}
+                            {{ form_errors(contactForm.name) }}
+                        </div>
+                        
+                        <div class="form-group">
+                            {{ form_label(contactForm.email) }}
+                            {{ form_widget(contactForm.email) }}
+                            {{ form_errors(contactForm.email) }}
+                        </div>
+                        
+                        <div class="form-group form-group-full">
+                            {{ form_label(contactForm.subject) }}
+                            {{ form_widget(contactForm.subject) }}
+                            {{ form_errors(contactForm.subject) }}
+                        </div>
+                        
+                        <div class="form-group form-group-full">
+                            {{ form_label(contactForm.message) }}
+                            {{ form_widget(contactForm.message) }}
+                            {{ form_errors(contactForm.message) }}
+                        </div>
+                    </div>
+                    
+                    {{ form_widget(contactForm.website) }}
+                    
+                    <div class="form-submit">
+                        {{ form_widget(contactForm.submit) }}
+                    </div>
+                {{ form_end(contactForm) }}
+            </div>
+        {% endif %}
+        
         <div class="cta-section">
-            <h3>Ready to Start a Conversation?</h3>
-            <p>Whether you're looking to discuss a specific project, explore collaboration opportunities, or simply want to connect, I'd love to hear from you.</p>
+            <h3>Prefer Direct Contact?</h3>
+            <p>For urgent matters or if you'd rather speak directly, feel free to call.</p>
             
             <div class="contact-buttons">
                 <a href="tel:{{ phone }}" class="contact-btn btn-primary">Call {{ phone }}</a>
