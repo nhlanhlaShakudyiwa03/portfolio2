@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ name }} - {{ title }}{% endblock %}
+
+{% block body %}
+<style>
+    .portfolio-wrapper { 
+        margin: 0 auto; 
+        max-width: 1200px; 
+        width: 95%; 
+        font: 16px/1.6 'Arial', sans-serif; 
+        padding: 2rem 0;
+    }
+    .hero { 
+        text-align: center; 
+        padding: 4rem 0; 
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        margin: -2rem 0 3rem 0;
+    }
+    .hero h1 { 
+        font-size: 3rem; 
+        margin: 0; 
+        font-weight: 700;
+    }
+    .hero h2 { 
+        font-size: 1.5rem; 
+        margin: 1rem 0; 
+        opacity: 0.9;
+    }
+    .hero p { 
+        font-size: 1.2rem; 
+        margin: 1.5rem 0; 
+        opacity: 0.8;
+    }
+    .contact-info {
+        background: #f8f9fa;
+        padding: 2rem;
+        border-radius: 8px;
+        text-align: center;
+        margin: 2rem 0;
+    }
+    .contact-info h3 {
+        color: #495057;
+        margin-bottom: 1rem;
+    }
+    .phone {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #007bff;
+    }
+</style>
+
+<div class="portfolio-wrapper">
+    <div class="hero">
+        <h1>{{ name }}</h1>
+        <h2>{{ title }}</h2>
+        <p>{{ tagline }}</p>
+    </div>
+    
+    <div class="contact-info">
+        <h3>Contact Information</h3>
+        <div class="phone">📞 {{ phone }}</div>
+    </div>
+    
+    <div class="sections">
+        <p style="text-align: center; font-size: 1.1rem; color: #666;">
+            Professional portfolio showcasing systems engineering expertise, technical projects, and integrated solutions.
+        </p>
+    </div>
+</div>
+{% endblock %}
